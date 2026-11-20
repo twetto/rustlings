@@ -1,0 +1,374 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><title>Structs Certificate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+  /* Layout: one certificate sheet centered on a desk; gold double frame around a crosshatched margin; content on a single centered axis, matching the chapter 6 certificate. */
+  :root {
+    --desk: #e7ebed;
+    --paper: #fbfcfc;
+    --ink: #1c2a33;
+    --ink-soft: #4d5b63;
+    --teal: #1f5f63;
+    --gold: #b8892e;
+    --hatch: rgba(184, 137, 46, 0.26);
+    --rule: #c8d1d5;
+    --chip-bg: #f2f6f7;
+    --code-bg: #eaf0f1;
+
+    --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+    --font-body: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --desk: #0c1317;
+      --paper: #142028;
+      --ink: #e5ebed;
+      --ink-soft: #a8b5bb;
+      --teal: #74c6c6;
+      --gold: #d4a95a;
+      --hatch: rgba(212, 169, 90, 0.22);
+      --rule: #34444d;
+      --chip-bg: #1a2a33;
+      --code-bg: #20333e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --desk: #0c1317;
+    --paper: #142028;
+    --ink: #e5ebed;
+    --ink-soft: #a8b5bb;
+    --teal: #74c6c6;
+    --gold: #d4a95a;
+    --hatch: rgba(212, 169, 90, 0.22);
+    --rule: #34444d;
+    --chip-bg: #1a2a33;
+    --code-bg: #20333e;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .desk {
+    padding-block: 32px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .sheet {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid var(--gold);
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(45deg, var(--hatch) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 7px);
+  }
+
+  .frame {
+    background: var(--paper);
+    border: 1.5px solid var(--gold);
+    padding: 44px 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  h1 {
+    margin: -10px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .gold-rule {
+    width: 120px;
+    height: 1.5px;
+    background: var(--gold);
+    border: 0;
+    margin: 0;
+  }
+
+  .certifies {
+    margin: 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .name {
+    margin: -14px 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 2rem;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+  }
+
+  .statement {
+    margin: 0;
+    max-width: 28em;
+    text-wrap: balance;
+  }
+
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .chips li {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--ink);
+  }
+  .chips li span {
+    color: var(--teal);
+    margin-right: 6px;
+  }
+
+  h2 {
+    margin: 6px 0 -6px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .learned {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 30em;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .learned li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .learned li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0.58em 0 0 2px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.08em 0.36em;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: var(--ink);
+    font-variant-ligatures: none;
+    white-space: nowrap;
+  }
+
+  .extra {
+    margin: 0;
+    max-width: 30em;
+    padding: 10px 16px;
+    border: 1px dashed var(--gold);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .extra strong {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-right: 6px;
+  }
+
+  .signatures {
+    width: 100%;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+  .sig {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .sig-value {
+    font-style: italic;
+    font-size: 0.95rem;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    width: 100%;
+  }
+  .sig-label {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .seal {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    border: 1.5px solid var(--teal);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--teal);
+  }
+  .seal::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid var(--teal);
+  }
+
+  .next {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 480px) {
+    .sheet { padding: 9px; }
+    .frame { padding: 32px 18px 26px; gap: 20px; }
+    .name { font-size: 1.65rem; }
+    .seal { width: 64px; height: 64px; font-size: 1.05rem; }
+    .seal::before { inset: 4px; }
+    .signatures { gap: 10px; }
+    .sig-value { font-size: 0.88rem; }
+  }
+
+  /* Print: one A4 page, always the light paper look. */
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+      --desk: #ffffff;
+      --paper: #fbfcfc;
+      --ink: #1c2a33;
+      --ink-soft: #4d5b63;
+      --teal: #1f5f63;
+      --gold: #b8892e;
+      --hatch: rgba(184, 137, 46, 0.26);
+      --rule: #c8d1d5;
+      --chip-bg: #f2f6f7;
+      --code-bg: #eaf0f1;
+      color-scheme: light;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .desk { padding: 0; }
+    .sheet { max-width: none; height: 275mm; box-sizing: border-box; padding: 3.5mm; break-inside: avoid; }
+    .frame { height: 100%; box-sizing: border-box; padding: 10mm 14mm 8mm; gap: 12px; justify-content: center; }
+    h1 { font-size: 25pt; margin-top: -4px; }
+    .name { font-size: 20pt; margin-top: -8px; }
+    .statement { max-width: 36em; }
+    h2 { margin: 8px 0 -4px; }
+    .learned { max-width: 44em; gap: 6px; }
+    .extra { max-width: 44em; padding: 6px 14px; }
+    .signatures { max-width: 150mm; margin-top: 6px; }
+    .seal { width: 68px; height: 68px; font-size: 1.1rem; }
+  }
+</style></head><body>
+
+<main class="desk">
+  <article class="sheet">
+    <div class="frame">
+      <p class="eyebrow">Rustlings · Chapter 07</p>
+      <h1>Certificate of Completion: Structs</h1>
+      <hr class="gold-rule">
+
+      <p class="certifies">This certifies that</p>
+      <p class="name">TWETTO</p>
+
+      <p class="statement">has worked through every structs exercise and can now build all three kinds of struct, then give them behavior with an <code>impl</code> block.</p>
+
+      <ul class="chips" aria-label="Completed exercises">
+        <li><span aria-hidden="true">✓</span>structs1</li>
+        <li><span aria-hidden="true">✓</span>structs2</li>
+        <li><span aria-hidden="true">✓</span>structs3</li>
+      </ul>
+
+      <h2>What was learned</h2>
+      <ul class="learned">
+        <li><span>Three kinds of struct: named fields like <code>red: u8</code>, tuple structs read with <code>.0</code>, and unit structs that hold nothing and take zero bytes.</span></li>
+        <li><span><code>#[derive(Debug)]</code> lets <code>{:?}</code> show a value, and a unit struct shows just its name. <code>format!</code> builds that text; <code>println!</code> prints it.</span></li>
+        <li><span><code>impl</code> attaches methods. <code>&amp;self</code> borrows the value with the same <code>&amp;</code> as chapter 6, and <code>Self { sender_country, … }</code> builds one with field init shorthand.</span></li>
+        <li><span>If both branches return <code>true</code> and <code>false</code>, the condition is already the answer. Write <code>a != b</code>. Clippy noticed first.</span></li>
+      </ul>
+
+      <h2>Learned along the way</h2>
+      <ul class="learned">
+        <li><span><code>struct Meters(f64)</code> is a new type, not an alias like C's <code>typedef</code>, so meters and feet can't be mixed up. It costs nothing, and <code>.map(Meters)</code> wraps a whole list.</span></li>
+        <li><span><code>for h in heights</code> gives the <code>Vec</code> away to the loop. <code>for h in &amp;heights</code> only borrows it.</span></li>
+        <li><span>Rust flips C's default. A plain <code>&amp;</code> is read-only, and write access needs <code>mut</code> twice, where C makes you add <code>const</code> to restrict.</span></li>
+        <li><span>A borrow can't outlive its owner, so use-after-free doesn't compile. <code>get_unchecked</code> skips the bounds check inside <code>unsafe</code>, which is why it needs a <code>SAFETY:</code> comment.</span></li>
+      </ul>
+
+      <p class="extra"><strong>Extra credit</strong>structs2 wanted struct update syntax. Try it with <code>..order_template</code>.</p>
+
+      <div class="signatures">
+        <div class="sig">
+          <span class="sig-value">20 November 2026</span>
+          <span class="sig-label">Date</span>
+        </div>
+        <div class="seal" role="img" aria-label="Seal: curly braces">{ }</div>
+        <div class="sig">
+          <span class="sig-value">Claude</span>
+          <span class="sig-label">Study partner</span>
+        </div>
+      </div>
+
+      <p class="next">Next up: enums, and why <code>match</code> makes you handle every case.</p>
+    </div>
+  </article>
+</main>
+</body></html>

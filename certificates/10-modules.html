@@ -1,0 +1,375 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><title>Modules Certificate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+  /* Layout: one certificate sheet centered on a desk; gold double frame around a crosshatched margin; content on a single centered axis, matching the chapter 6 and 7 certificates. */
+  :root {
+    --desk: #e7ebed;
+    --paper: #fbfcfc;
+    --ink: #1c2a33;
+    --ink-soft: #4d5b63;
+    --teal: #1f5f63;
+    --gold: #b8892e;
+    --hatch: rgba(184, 137, 46, 0.26);
+    --rule: #c8d1d5;
+    --chip-bg: #f2f6f7;
+    --code-bg: #eaf0f1;
+
+    --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+    --font-body: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --desk: #0c1317;
+      --paper: #142028;
+      --ink: #e5ebed;
+      --ink-soft: #a8b5bb;
+      --teal: #74c6c6;
+      --gold: #d4a95a;
+      --hatch: rgba(212, 169, 90, 0.22);
+      --rule: #34444d;
+      --chip-bg: #1a2a33;
+      --code-bg: #20333e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --desk: #0c1317;
+    --paper: #142028;
+    --ink: #e5ebed;
+    --ink-soft: #a8b5bb;
+    --teal: #74c6c6;
+    --gold: #d4a95a;
+    --hatch: rgba(212, 169, 90, 0.22);
+    --rule: #34444d;
+    --chip-bg: #1a2a33;
+    --code-bg: #20333e;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .desk {
+    padding-block: 32px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .sheet {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid var(--gold);
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(45deg, var(--hatch) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 7px);
+  }
+
+  .frame {
+    background: var(--paper);
+    border: 1.5px solid var(--gold);
+    padding: 44px 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  h1 {
+    margin: -10px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .gold-rule {
+    width: 120px;
+    height: 1.5px;
+    background: var(--gold);
+    border: 0;
+    margin: 0;
+  }
+
+  .certifies {
+    margin: 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .name {
+    margin: -14px 0 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 2rem;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+  }
+
+  .statement {
+    margin: 0;
+    max-width: 28em;
+    text-wrap: balance;
+  }
+
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .chips li {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--ink);
+  }
+  .chips li span {
+    color: var(--teal);
+    margin-right: 6px;
+  }
+
+  h2 {
+    margin: 6px 0 -6px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .learned {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 30em;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .learned li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .learned li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0.58em 0 0 2px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.08em 0.36em;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: var(--ink);
+    font-variant-ligatures: none;
+    white-space: nowrap;
+  }
+
+  .extra {
+    margin: 0;
+    max-width: 30em;
+    padding: 10px 16px;
+    border: 1px dashed var(--gold);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .extra strong {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-right: 6px;
+  }
+
+  .signatures {
+    width: 100%;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+  .sig {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .sig-value {
+    font-style: italic;
+    font-size: 0.95rem;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    width: 100%;
+  }
+  .sig-label {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .seal {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    border: 1.5px solid var(--teal);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 500;
+    font-variant-ligatures: none;
+    color: var(--teal);
+  }
+  .seal::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid var(--teal);
+  }
+
+  .next {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 480px) {
+    .sheet { padding: 9px; }
+    .frame { padding: 32px 18px 26px; gap: 20px; }
+    .name { font-size: 1.65rem; }
+    .seal { width: 64px; height: 64px; font-size: 1.05rem; }
+    .seal::before { inset: 4px; }
+    .signatures { gap: 10px; }
+    .sig-value { font-size: 0.88rem; }
+  }
+
+  /* Print: one A4 page, always the light paper look. */
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+      --desk: #ffffff;
+      --paper: #fbfcfc;
+      --ink: #1c2a33;
+      --ink-soft: #4d5b63;
+      --teal: #1f5f63;
+      --gold: #b8892e;
+      --hatch: rgba(184, 137, 46, 0.26);
+      --rule: #c8d1d5;
+      --chip-bg: #f2f6f7;
+      --code-bg: #eaf0f1;
+      color-scheme: light;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .desk { padding: 0; }
+    .sheet { max-width: none; height: 275mm; box-sizing: border-box; padding: 3.5mm; break-inside: avoid; }
+    .frame { height: 100%; box-sizing: border-box; padding: 10mm 14mm 8mm; gap: 12px; justify-content: center; }
+    h1 { font-size: 25pt; margin-top: -4px; }
+    .name { font-size: 20pt; margin-top: -8px; }
+    .statement { max-width: 36em; }
+    h2 { margin: 8px 0 -4px; }
+    .learned { max-width: 44em; gap: 6px; }
+    .extra { max-width: 44em; padding: 6px 14px; }
+    .signatures { max-width: 150mm; margin-top: 6px; }
+    .seal { width: 68px; height: 68px; font-size: 1.1rem; }
+  }
+</style></head><body>
+
+<main class="desk">
+  <article class="sheet">
+    <div class="frame">
+      <p class="eyebrow">Rustlings · Chapter 10</p>
+      <h1>Certificate of Completion: Modules</h1>
+      <hr class="gold-rule">
+
+      <p class="certifies">This certifies that</p>
+      <p class="name">TWETTO</p>
+
+      <p class="statement">has worked through every modules exercise and can now decide what a module keeps to itself, what it shows the world, and under which name.</p>
+
+      <ul class="chips" aria-label="Completed exercises">
+        <li><span aria-hidden="true">✓</span>modules1</li>
+        <li><span aria-hidden="true">✓</span>modules2</li>
+        <li><span aria-hidden="true">✓</span>modules3</li>
+      </ul>
+
+      <h2>What was learned</h2>
+      <ul class="learned">
+        <li><span>Everything is private by default. <code>make_sausage</code> is <code>pub</code>, the secret recipe stays inside, and the module's own code can still call it.</span></li>
+        <li><span><code>pub use</code> re-exports: <code>delicious_snacks::fruit</code> is a public name for <code>PEAR</code>, which lives in a private module.</span></li>
+        <li><span>Reaching an item takes two keys: its own <code>pub</code>, and every module on the path. A <code>pub enum</code> in a private module is still out of reach.</span></li>
+        <li><span><code>use std::time::{SystemTime, UNIX_EPOCH}</code> brings in several names at once, and <code>Ok</code>/<code>Err</code> are just enum variants.</span></li>
+      </ul>
+
+      <h2>Learned along the way</h2>
+      <ul class="learned">
+        <li><span><code>mod snacks;</code> with a semicolon means the body is in <code>snacks.rs</code>. File paths mirror module paths.</span></li>
+        <li><span>Re-exports let a library reorganize without breaking users. Split <code>image.rs</code> into a folder and <code>rudolf_v::image::ImageView</code> still works.</span></li>
+        <li><span>C single-header libs hide things with <code>static</code> and an <code>stbi__</code> prefix. Rust enforces it, and a public struct can keep private fields.</span></li>
+        <li><span><code>#[derive(Debug)]</code> writes the <code>match</code> that prints variant names, the one you'd write by hand in C.</span></li>
+      </ul>
+
+      <p class="extra"><strong>Extra credit</strong>Give Rudolf-V a <code>pub use</code> or two. We'll design it together, as promised.</p>
+
+      <div class="signatures">
+        <div class="sig">
+          <span class="sig-value">8 December 2026</span>
+          <span class="sig-label">Date</span>
+        </div>
+        <div class="seal" role="img" aria-label="Seal: pub keyword">pub</div>
+        <div class="sig">
+          <span class="sig-value">Claude</span>
+          <span class="sig-label">Study partner</span>
+        </div>
+      </div>
+
+      <p class="next">Next up: hash maps, where <code>match</code> and <code>Option</code> meet again.</p>
+    </div>
+  </article>
+</main>
+</body></html>

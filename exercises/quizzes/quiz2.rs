@@ -23,11 +23,44 @@ enum Command {
     Append(usize),
 }
 
+// Probably not necessary but it'd be interesting
+type Input = Vec<(String, Command)>;
+
 mod my_module {
     use super::Command;
+    use super::Input;
 
     // TODO: Complete the function as described above.
     // pub fn transformer(input: ???) -> ??? { ??? }
+    pub fn transformer(input: Input) -> Vec<String> {
+        // This is my first version
+        // let mut output = Vec::new();
+        // for (string, command) in input {
+        //     let transformed = match command {
+        //         Command::Uppercase => string.to_uppercase(),
+        //         Command::Trim => string.trim().to_string(),
+        //         Command::Append(n) => string + &"bar".repeat(n),
+        //     };
+        //     output.push(transformed);
+        // }
+        // output
+
+        // But since we have Input, try this iter version:
+        // collect() sizes the Vec automatically, since map() keeps the length.
+        // The for-loop version needs Vec::with_capacity(input.len()) to do the same
+        input
+            // into_ is here to take ownership
+            // otherwise String will cause us trouble
+            .into_iter()
+            .map(|(string, command)| match command {
+                Command::Uppercase => string.to_uppercase(),
+                Command::Trim => string.trim().to_string(),
+                // If we use iter() without into_ anyway, it should be this instead
+                // Command::Append(n) => string.to_owned() + &"bar".repeat(*n),
+                Command::Append(n) => string + &"bar".repeat(n),
+            })
+            .collect()
+    }
 }
 
 fn main() {
@@ -39,6 +72,7 @@ mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
     // use ???;
     use super::Command;
+    use super::my_module::transformer;
 
     #[test]
     fn it_works() {

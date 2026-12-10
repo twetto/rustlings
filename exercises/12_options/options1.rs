@@ -4,6 +4,21 @@
 // `hour_of_day` is higher than 23.
 fn maybe_ice_cream(hour_of_day: u16) -> Option<u16> {
     // TODO: Complete the function body.
+
+    // if hour_of_day < 22 {
+    //     Some(5)
+    // } else if hour_of_day < 24 {
+    //     Some(0)
+    // } else {
+    //     None
+    // }
+
+    // Ouu, less LoC, nice.
+    match hour_of_day {
+        0..22 => Some(5),
+        22..24 => Some(0),
+        _ => None,
+    }
 }
 
 fn main() {
@@ -18,7 +33,20 @@ mod tests {
     fn raw_value() {
         // TODO: Fix this test. How do you get the value contained in the
         // Option?
-        let ice_creams = maybe_ice_cream(12);
+        // This works
+        let Some(ice_creams) = maybe_ice_cream(12) else {
+            panic!("This hour doesn't even exist bruh");
+        };
+
+        // This works too
+        // let ice_creams = match maybe_ice_cream(12) {
+        //     Some(n) => n,
+        //     None => 0,
+        // };
+
+        // This is the official solution
+        // To me it's like postpone the error handling problem but it works here anyway
+        // let icecreams = maybe_icecream(12).unwrap();
 
         assert_eq!(ice_creams, 5); // Don't change this line.
     }
